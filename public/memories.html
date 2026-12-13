@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e7ecdf">
+  <meta name="description" content="A table full of memories from Priya and Gautam’s wedding. Pick up a photo, look a little closer, and see the celebration through everyone’s eyes.">
+  <meta property="og:title" content="A table full of memories · Priya & Gautam">
+  <meta property="og:description" content="Our wedding, through everyone’s eyes. Come stay a little while.">
+  <meta property="og:type" content="website">
+  <title>A table full of memories · Priya & Gautam</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script>if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.classList.add('embedded');</script>
+  <link rel="stylesheet" href="/memories.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" class="wordmark" aria-label="Priya and Gautam’s photo app"><img src="/wedding_logo.svg" width="72" height="52" alt="Priya & Gautam"></a>
+    <span class="masthead-note">OUR WEDDING, THROUGH YOUR EYES</span>
+    <a class="capture-link" href="/">Add your memories</a>
+  </header>
+  <main>
+    <div class="table-toolbar" aria-label="Memory table controls">
+      <p id="memory-count" role="status">Setting out the memories…</p>
+      <div class="table-actions">
+        <button id="refresh-memories" type="button">Refresh</button>
+        <button id="scatter-memories" type="button" disabled>Scatter again</button>
+        <button id="share-memories" type="button">Share album</button>
+      </div>
+    </div>
+    <p id="table-message" class="table-message" role="status" hidden></p>
+    <section id="memory-table" class="memory-table" aria-label="Wedding memories. Drag photos to move them. Double-tap or double-click to focus, or use a photo’s open button. On a keyboard, Enter opens a photo and arrow keys move it.">
+      <div id="table-empty" class="table-empty">
+        <span class="empty-print" aria-hidden="true">♡</span>
+        <h2 id="empty-title">A little room for every memory.</h2>
+        <p id="empty-note">Getting the album ready…</p>
+      </div>
+    </section>
+    <div class="table-bottom"><button id="more-memories" type="button" hidden>More memories</button><p id="end-note" hidden>You’ve seen every memory so far. There’s always room for more.</p></div>
+    <p class="keyboard-note">Your arrangement is just for you. On a keyboard: Enter to open a photo, arrow keys to move it.</p>
+  </main>
+  <footer><span>WITH LOVE, PRIYA & GAUTAM</span><span>Every perspective belongs in our story.</span></footer>
+  <dialog id="memory-focus" aria-labelledby="focus-heading">
+    <div class="focus-header"><h2 id="focus-heading">A closer look</h2><button id="close-focus" type="button" aria-label="Close photo">✕</button></div>
+    <div class="focus-stage" id="focus-stage"><img id="focus-image" alt=""><p id="focus-loading" role="status" hidden>Bringing this memory into focus…</p></div>
+    <div class="focus-footer"><button id="previous-memory" type="button" aria-label="Previous photo">Previous</button><p id="focus-caption"></p><button id="next-memory" type="button" aria-label="Next photo">Next</button></div>
+    <p id="focus-counter" class="focus-counter"></p>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title"><div class="share-heading"><h2 id="share-title">Pass the memories around.</h2><button id="close-share" type="button" aria-label="Close share link">✕</button></div><p>Anyone with this link can see the shared album.</p><label for="share-url">Album link</label><input id="share-url" type="url" readonly><button id="copy-link" type="button">Copy link</button><p id="copy-message" role="status"></p></dialog>
+  <script type="module" src="/js/memories.mjs"></script>
+</body>
+</html>

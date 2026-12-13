@@ -1,0 +1,8 @@
+{
+  "name":"wedding-photos",
+  "private":true,
+  "version":"1.0.0",
+  "type":"module",
+  "scripts":{"build":"node scripts/build.mjs","test":"node --test test/*.test.mjs","dev":"node scripts/dev.mjs"},
+  "devDependencies":{"heic2any":"0.0.4"}
+}

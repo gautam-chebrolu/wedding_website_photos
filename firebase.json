@@ -1,0 +1,10 @@
+{
+  "hosting":{
+    "target":"photos",
+    "public":"public",
+    "predeploy":["npm --prefix \"$PROJECT_DIR\" run build"],
+    "ignore":["**/.*"],
+    "headers":[{"source":"**","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"},{"key":"Cache-Control","value":"no-cache"}]},{"source":"/api/**","headers":[{"key":"Cache-Control","value":"no-store"}]}],
+    "rewrites":[{"source":"/api/**","function":{"functionId":"messagingApi","region":"us-east1"}},{"source":"**","destination":"/index.html"}]
+  }
+}
